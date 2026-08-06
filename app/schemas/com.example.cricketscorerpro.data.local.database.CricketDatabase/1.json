@@ -1,0 +1,781 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "71fb12ea96282dfd6aec43fbfda7e94e",
+    "entities": [
+      {
+        "tableName": "teams",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `logoColor` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "logoColor",
+            "columnName": "logoColor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "players",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `teamId` INTEGER NOT NULL, `name` TEXT NOT NULL, `role` TEXT NOT NULL, `jerseyNumber` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`teamId`) REFERENCES `teams`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamId",
+            "columnName": "teamId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "role",
+            "columnName": "role",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jerseyNumber",
+            "columnName": "jerseyNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_players_teamId",
+            "unique": false,
+            "columnNames": [
+              "teamId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_players_teamId` ON `${TABLE_NAME}` (`teamId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "teams",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "teamId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "matches",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `matchName` TEXT NOT NULL, `venue` TEXT NOT NULL, `date` INTEGER NOT NULL, `teamAId` INTEGER NOT NULL, `teamBId` INTEGER NOT NULL, `totalOvers` INTEGER NOT NULL, `tossWinnerId` INTEGER NOT NULL, `tossDecision` TEXT NOT NULL, `status` TEXT NOT NULL, `winnerId` INTEGER, `winMarginRuns` INTEGER, `winMarginWickets` INTEGER, `manOfTheMatchId` INTEGER, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`teamAId`) REFERENCES `teams`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`teamBId`) REFERENCES `teams`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchName",
+            "columnName": "matchName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "venue",
+            "columnName": "venue",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamAId",
+            "columnName": "teamAId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teamBId",
+            "columnName": "teamBId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalOvers",
+            "columnName": "totalOvers",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tossWinnerId",
+            "columnName": "tossWinnerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tossDecision",
+            "columnName": "tossDecision",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "winnerId",
+            "columnName": "winnerId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "winMarginRuns",
+            "columnName": "winMarginRuns",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "winMarginWickets",
+            "columnName": "winMarginWickets",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "manOfTheMatchId",
+            "columnName": "manOfTheMatchId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_matches_teamAId",
+            "unique": false,
+            "columnNames": [
+              "teamAId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_matches_teamAId` ON `${TABLE_NAME}` (`teamAId`)"
+          },
+          {
+            "name": "index_matches_teamBId",
+            "unique": false,
+            "columnNames": [
+              "teamBId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_matches_teamBId` ON `${TABLE_NAME}` (`teamBId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "teams",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "teamAId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "teams",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "teamBId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "innings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `matchId` INTEGER NOT NULL, `inningsNumber` INTEGER NOT NULL, `battingTeamId` INTEGER NOT NULL, `bowlingTeamId` INTEGER NOT NULL, `totalRuns` INTEGER NOT NULL, `wickets` INTEGER NOT NULL, `legalBalls` INTEGER NOT NULL, `extrasWides` INTEGER NOT NULL, `extrasNoBalls` INTEGER NOT NULL, `extrasByes` INTEGER NOT NULL, `extrasLegByes` INTEGER NOT NULL, `targetRuns` INTEGER, `openingStrikerId` INTEGER NOT NULL, `openingNonStrikerId` INTEGER NOT NULL, `openingBowlerId` INTEGER NOT NULL, `isCompleted` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`matchId`) REFERENCES `matches`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`battingTeamId`) REFERENCES `teams`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`bowlingTeamId`) REFERENCES `teams`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchId",
+            "columnName": "matchId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inningsNumber",
+            "columnName": "inningsNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "battingTeamId",
+            "columnName": "battingTeamId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bowlingTeamId",
+            "columnName": "bowlingTeamId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalRuns",
+            "columnName": "totalRuns",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wickets",
+            "columnName": "wickets",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "legalBalls",
+            "columnName": "legalBalls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extrasWides",
+            "columnName": "extrasWides",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extrasNoBalls",
+            "columnName": "extrasNoBalls",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extrasByes",
+            "columnName": "extrasByes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extrasLegByes",
+            "columnName": "extrasLegByes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetRuns",
+            "columnName": "targetRuns",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "openingStrikerId",
+            "columnName": "openingStrikerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "openingNonStrikerId",
+            "columnName": "openingNonStrikerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "openingBowlerId",
+            "columnName": "openingBowlerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCompleted",
+            "columnName": "isCompleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_innings_matchId",
+            "unique": false,
+            "columnNames": [
+              "matchId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_innings_matchId` ON `${TABLE_NAME}` (`matchId`)"
+          },
+          {
+            "name": "index_innings_battingTeamId",
+            "unique": false,
+            "columnNames": [
+              "battingTeamId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_innings_battingTeamId` ON `${TABLE_NAME}` (`battingTeamId`)"
+          },
+          {
+            "name": "index_innings_bowlingTeamId",
+            "unique": false,
+            "columnNames": [
+              "bowlingTeamId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_innings_bowlingTeamId` ON `${TABLE_NAME}` (`bowlingTeamId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "matches",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "matchId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "teams",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "battingTeamId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "teams",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "bowlingTeamId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "ball_events",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inningsId` INTEGER NOT NULL, `sequenceNumber` INTEGER NOT NULL, `overNumber` INTEGER NOT NULL, `ballInOver` INTEGER NOT NULL, `batsmanId` INTEGER NOT NULL, `nonStrikerId` INTEGER NOT NULL, `bowlerId` INTEGER NOT NULL, `runsScored` INTEGER NOT NULL, `extrasType` TEXT, `extrasRuns` INTEGER NOT NULL, `isWicket` INTEGER NOT NULL, `dismissalType` TEXT, `outBatsmanId` INTEGER, `fielderPlayerId` INTEGER, `newBatsmanId` INTEGER, `strikerChangedAfter` INTEGER NOT NULL, `isLegalBall` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`inningsId`) REFERENCES `innings`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`batsmanId`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`bowlerId`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inningsId",
+            "columnName": "inningsId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sequenceNumber",
+            "columnName": "sequenceNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overNumber",
+            "columnName": "overNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ballInOver",
+            "columnName": "ballInOver",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "batsmanId",
+            "columnName": "batsmanId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nonStrikerId",
+            "columnName": "nonStrikerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bowlerId",
+            "columnName": "bowlerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runsScored",
+            "columnName": "runsScored",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extrasType",
+            "columnName": "extrasType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "extrasRuns",
+            "columnName": "extrasRuns",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isWicket",
+            "columnName": "isWicket",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dismissalType",
+            "columnName": "dismissalType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "outBatsmanId",
+            "columnName": "outBatsmanId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fielderPlayerId",
+            "columnName": "fielderPlayerId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "newBatsmanId",
+            "columnName": "newBatsmanId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "strikerChangedAfter",
+            "columnName": "strikerChangedAfter",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isLegalBall",
+            "columnName": "isLegalBall",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ball_events_inningsId",
+            "unique": false,
+            "columnNames": [
+              "inningsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ball_events_inningsId` ON `${TABLE_NAME}` (`inningsId`)"
+          },
+          {
+            "name": "index_ball_events_batsmanId",
+            "unique": false,
+            "columnNames": [
+              "batsmanId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ball_events_batsmanId` ON `${TABLE_NAME}` (`batsmanId`)"
+          },
+          {
+            "name": "index_ball_events_bowlerId",
+            "unique": false,
+            "columnNames": [
+              "bowlerId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_ball_events_bowlerId` ON `${TABLE_NAME}` (`bowlerId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "innings",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "inningsId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "batsmanId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "bowlerId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "player_stats",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `inningsId` INTEGER NOT NULL, `playerId` INTEGER NOT NULL, `runsScored` INTEGER NOT NULL, `ballsFaced` INTEGER NOT NULL, `fours` INTEGER NOT NULL, `sixes` INTEGER NOT NULL, `isDismissed` INTEGER NOT NULL, `dismissalType` TEXT, `dismissalBowlerId` INTEGER, `ballsBowled` INTEGER NOT NULL, `runsConceded` INTEGER NOT NULL, `wicketsTaken` INTEGER NOT NULL, `maidens` INTEGER NOT NULL, `widesBowled` INTEGER NOT NULL, `noBallsBowled` INTEGER NOT NULL, FOREIGN KEY(`inningsId`) REFERENCES `innings`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`playerId`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inningsId",
+            "columnName": "inningsId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "playerId",
+            "columnName": "playerId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runsScored",
+            "columnName": "runsScored",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ballsFaced",
+            "columnName": "ballsFaced",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fours",
+            "columnName": "fours",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sixes",
+            "columnName": "sixes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isDismissed",
+            "columnName": "isDismissed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dismissalType",
+            "columnName": "dismissalType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dismissalBowlerId",
+            "columnName": "dismissalBowlerId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ballsBowled",
+            "columnName": "ballsBowled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "runsConceded",
+            "columnName": "runsConceded",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wicketsTaken",
+            "columnName": "wicketsTaken",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maidens",
+            "columnName": "maidens",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "widesBowled",
+            "columnName": "widesBowled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noBallsBowled",
+            "columnName": "noBallsBowled",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_player_stats_inningsId",
+            "unique": false,
+            "columnNames": [
+              "inningsId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_player_stats_inningsId` ON `${TABLE_NAME}` (`inningsId`)"
+          },
+          {
+            "name": "index_player_stats_playerId",
+            "unique": false,
+            "columnNames": [
+              "playerId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_player_stats_playerId` ON `${TABLE_NAME}` (`playerId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "innings",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "inningsId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "playerId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '71fb12ea96282dfd6aec43fbfda7e94e')"
+    ]
+  }
+}
